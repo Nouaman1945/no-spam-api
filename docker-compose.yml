@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16
+
+    container_name: no-spam-postgres
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: nospam
+
+      POSTGRES_USER: nospam
+
+      POSTGRES_PASSWORD: nospam
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+
+    image: redis:7-alpine
+
+    container_name: no-spam-redis
+
+    restart: always
+
+    ports:
+      - "6379:6379"
+
+volumes:
+
+  postgres_data:
